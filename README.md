@@ -119,16 +119,11 @@ npm install
 Create a `.env` file in the project root.
 
 ```env
-PORT=3000
+PORT=3000 
 
-DB_HOST=localhost
-DB_PORT=5432
-DB_USERNAME=postgres
-DB_PASSWORD=postgres123
-DB_DATABASE=booking_platform
+DB_HOST=localhost DB_PORT=5432 DB_USERNAME=<your_database_username> DB_PASSWORD=<your_database_password> DB_DATABASE=booking_platform 
 
-JWT_SECRET=mySuperSecretKey123
-JWT_EXPIRES_IN=1d
+JWT_SECRET=<your_jwt_secret> JWT_EXPIRES_IN=1d
 ```
 
 ---
