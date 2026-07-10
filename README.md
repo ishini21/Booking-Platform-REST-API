@@ -97,7 +97,7 @@ src/
 Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone <GITHUB_REPOSITORY_URL>
 ```
 
 Go to the project
@@ -153,13 +153,6 @@ Development
 npm run start:dev
 ```
 
-Production
-
-```bash
-npm run build
-npm run start:prod
-```
-
 ---
 
 # 🐳 Docker
@@ -171,6 +164,18 @@ docker compose up --build
 ```
 
 ---
+
+🔄 Running Migrations
+
+This project uses TypeORM with synchronize: true for development, so database tables are created automatically when the application starts.
+
+In a production environment, TypeORM migrations should be used instead of synchronize to safely manage database schema changes.
+
+If migrations are configured, they can be executed using:
+
+npm run migration:run
+
+----
 
 # 📖 API Documentation
 
@@ -264,6 +269,21 @@ You can now access protected endpoints.
 * Filter Bookings by Status
 * Prevent Duplicate Bookings
 * Global Exception Handling
+
+---
+
+# 📌 Assumptions Made
+
+* Users must register and log in before accessing protected Service Management endpoints.
+* Customers can create bookings without authentication.
+* A booking must always reference an existing service.
+* Booking dates cannot be earlier than the current date.
+* Duplicate bookings for the same service, date, and time are not allowed.
+* Booking status is initialized as `PENDING`.
+* A booking that has been cancelled cannot be updated to `COMPLETED`.
+* PostgreSQL is installed and running locally on port `5432`.
+* Environment variables are configured correctly in the `.env` file before starting the application.
+* The application is intended for demonstration and technical assessment purposes and therefore uses `synchronize: true` during development.
 
 ---
 
