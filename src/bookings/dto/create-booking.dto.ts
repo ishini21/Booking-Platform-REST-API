@@ -1,20 +1,28 @@
 import {
   IsEmail,
-  IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
 } from 'class-validator';
+import { Matches } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateBookingDto {
   @IsString()
   customerName: string;
 
-  @IsEmail()
-  customerEmail: string;
+  @ApiProperty({
+ example:"john@gmail.com"
+})
+@IsEmail({},{
+ message:"Please enter a valid email address"
+})
 
-  @IsString()
-  customerPhone: string;
+ @ApiProperty({
+   example:"0771234567"
+})
+@Matches(/^[0-9]{10}$/)
+customerPhone:string;
 
   @IsNumber()
   serviceId: number;
