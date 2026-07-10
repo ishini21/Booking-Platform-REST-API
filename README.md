@@ -1,18 +1,14 @@
 # 🚀 Booking Platform REST API
 
-A RESTful Booking Platform API built using **NestJS**, **TypeScript**, and **PostgreSQL**.
+## Project Overview
+
+This project is a RESTful Booking Platform API developed using **NestJS**, **TypeScript**, **PostgreSQL**, and **TypeORM** as part of the **EN2H Backend Engineering Internship Technical Assessment**.
+
+The API allows authenticated users to manage services while allowing customers to create bookings. It follows REST API best practices with JWT authentication, DTO validation, Swagger documentation, and a modular architecture.
 
 ---
 
-# 📌 Project Overview
-
-This application allows customers to create bookings for available services while enabling authenticated users to manage services and booking statuses.
-
-The project follows NestJS best practices using a modular architecture, JWT authentication, TypeORM, DTO validation, and Swagger documentation.
-
----
-
-# ✨ Features
+# Features
 
 ## Authentication
 
@@ -25,39 +21,36 @@ The project follows NestJS best practices using a modular architecture, JWT auth
 
 Authenticated users can:
 
-* Create Service
-* Update Service
-* Delete Service
+* Create a Service
+* Update a Service
+* Delete a Service
 * View All Services
-* View Service by ID
+* View a Service by ID
 
 ## Booking Management
 
 Customers can:
 
-* Create Booking (No Authentication Required)
+* Create a Booking (No Authentication Required)
 
 Authenticated users can:
 
 * View All Bookings
 * View Booking by ID
 * Update Booking Status
-* Cancel Booking
+* Cancel Bookings
+
+## Bonus Features
+
+* Swagger API Documentation
+* Docker Support
+* Global Exception Handling
+* Search Bookings
+* Filter Bookings by Status
 
 ---
 
-# Business Rules
-
-* Booking must belong to an existing service.
-* Booking date cannot be in the past.
-* Cancelled bookings cannot be marked as completed.
-* Only authenticated users can manage services.
-* Customers can create bookings without authentication.
-* Duplicate bookings for the same service, date, and time are prevented.
-
----
-
-# 🛠️ Tech Stack
+# Tech Stack
 
 * NestJS
 * TypeScript
@@ -72,41 +65,16 @@ Authenticated users can:
 
 ---
 
-# 📁 Project Structure
+# Installation Steps
 
-```text
-src/
-│
-├── auth/
-├── users/
-├── services/
-├── bookings/
-├── common/
-│   └── filters/
-├── config/
-├── database/
-│
-├── app.module.ts
-└── main.ts
-```
-
----
-
-# ⚙️ Installation
-
-Clone the repository
+## Clone Repository
 
 ```bash
-git clone <GITHUB_REPOSITORY_URL>
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd booking-platform-api
 ```
 
-Go to the project
-
-```bash
-cd booking-api
-```
-
-Install dependencies
+## Install Dependencies
 
 ```bash
 npm install
@@ -114,33 +82,46 @@ npm install
 
 ---
 
-# 🔐 Environment Variables
+# Environment Variables
 
-Create a `.env` file in the project root.
+Create a `.env` file using `.env.example`.
+
+Example:
 
 ```env
-PORT=3000 
+PORT=3000
+NODE_ENV=development
 
-DB_HOST=localhost DB_PORT=5432 DB_USERNAME=<your_database_username> DB_PASSWORD=<your_database_password> DB_DATABASE=booking_platform 
+POSTGRES_USER=your_username
+POSTGRES_PASSWORD=your_password
+POSTGRES_DB=booking_platform
 
-JWT_SECRET=<your_jwt_secret> JWT_EXPIRES_IN=1d
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
+DB_DATABASE=booking_platform
+
+JWT_SECRET=your_jwt_secret
+JWT_EXPIRES_IN=1d
 ```
 
 ---
 
-# 🗄️ Database Setup
+# Database Setup
 
-Create a PostgreSQL database named:
+1. Install PostgreSQL.
+2. Create a database named:
 
 ```text
 booking_platform
 ```
 
-Ensure PostgreSQL is running before starting the application.
+3. Update your `.env` file with your PostgreSQL credentials.
 
 ---
 
-# ▶️ Running the Application
+# Running the Application
 
 Development
 
@@ -148,11 +129,14 @@ Development
 npm run start:dev
 ```
 
----
+Production
 
-# 🐳 Docker
+```bash
+npm run build
+npm run start:prod
+```
 
-Build and run
+Using Docker
 
 ```bash
 docker compose up --build
@@ -160,45 +144,33 @@ docker compose up --build
 
 ---
 
-🔄 Running Migrations
+# Running Migrations
 
-This project uses TypeORM with synchronize: true for development, so database tables are created automatically when the application starts.
+This project uses TypeORM with automatic schema synchronization during development.
 
-In a production environment, TypeORM migrations should be used instead of synchronize to safely manage database schema changes.
-
-If migrations are configured, they can be executed using:
-
+```bash
 npm run migration:run
-
-----
-
-# 📖 API Documentation
-
-Swagger UI
-
 ```
-http://localhost:3000/api
-```
+
+> **Note:** In this project, `synchronize` is enabled only during development (`NODE_ENV=development`). In a production environment, database schema changes should be managed using TypeORM migrations.
 
 ---
 
-# 🔑 Authentication
+# API Documentation
 
-Login using
+Swagger UI is available at:
 
+```text
+http://localhost:3000/api
 ```
-POST /auth/login
-```
 
-Copy the returned JWT token.
+After logging in:
 
-In Swagger:
+1. Copy the JWT token.
+2. Click **Authorize** in Swagger.
+3. Enter:
 
-Click **Authorize**
-
-Enter:
-
-```
+```text
 Bearer YOUR_JWT_TOKEN
 ```
 
@@ -206,7 +178,7 @@ You can now access protected endpoints.
 
 ---
 
-# 📌 API Endpoints
+# API Endpoints
 
 ## Authentication
 
@@ -214,8 +186,6 @@ You can now access protected endpoints.
 | ------ | -------------- |
 | POST   | /auth/register |
 | POST   | /auth/login    |
-
----
 
 ## Services
 
@@ -227,84 +197,75 @@ You can now access protected endpoints.
 | PUT    | /services/:id |
 | DELETE | /services/:id |
 
----
-
 ## Bookings
 
-| Method | Endpoint             |
-| ------ | -------------------- |
-| POST   | /bookings            |
-| GET    | /bookings            |
-| GET    | /bookings/:id        |
-| PATCH  | /bookings/:id/status |
-| PATCH  | /bookings/:id/cancel |
-| GET    | /bookings/search     |
-| GET    | /bookings/status     |
+| Method | Endpoint                  |
+| ------ | ------------------------- |
+| POST   | /bookings                 |
+| GET    | /bookings                 |
+| GET    | /bookings/:id             |
+| PATCH  | /bookings/:id/status      |
+| PATCH  | /bookings/:id/cancel      |
+| GET    | /bookings/search?keyword= |
+| GET    | /bookings/status?status=  |
 
 ---
 
-# 📸 Sample API Workflow
-
-1. Register a new user.
-2. Login to obtain a JWT token.
-3. Create a service.
-4. Create a booking.
-5. Update booking status.
-6. Cancel booking if required.
-
----
-
-# 📦 Bonus Features Implemented
-
-* Swagger Documentation
-* Docker Support
-* DTO Validation
-* JWT Authentication
-* Search Bookings
-* Filter Bookings by Status
-* Prevent Duplicate Bookings
-* Global Exception Handling
-
----
-
-# 📌 Assumptions Made
+# Assumptions Made
 
 * Users must register and log in before accessing protected Service Management endpoints.
 * Customers can create bookings without authentication.
-* A booking must always reference an existing service.
-* Booking dates cannot be earlier than the current date.
+* Every booking must reference an existing service.
+* Booking dates cannot be in the past.
 * Duplicate bookings for the same service, date, and time are not allowed.
-* Booking status is initialized as `PENDING`.
-* A booking that has been cancelled cannot be updated to `COMPLETED`.
-* PostgreSQL is installed and running locally on port `5432`.
-* Environment variables are configured correctly in the `.env` file before starting the application.
-* The application is intended for demonstration and technical assessment purposes and therefore uses `synchronize: true` during development.
+* New bookings are created with a `PENDING` status.
+* Cancelled bookings cannot be updated to `COMPLETED`.
+* PostgreSQL is installed and configured before running the application.
+* The project uses automatic schema synchronization only in development mode.
 
 ---
 
-# 🚀 Future Improvements
+# Future Improvements
 
 * Refresh Token Authentication
-* Pagination
+* Role-Based Access Control (RBAC)
+* Pagination for APIs
 * Email Notifications
-* Unit Testing
-* Role-Based Authorization
+* Unit & Integration Testing
 * Booking Availability Calendar
+* File Upload Support
+* Rate Limiting
+* CI/CD Pipeline
+* Production-ready Database Migrations
 
 ---
 
-# 👩‍💻 Author
+# Project Structure
+
+```text
+src/
+├── auth/
+├── users/
+├── services/
+├── bookings/
+├── common/
+│   └── filters/
+├── app.module.ts
+└── main.ts
+```
+
+---
+
+# Author
 
 **Ishini Shavindhya**
 
 BSc (Hons) Information Technology (Software Engineering)
 
-GitHub: https://github.com/ishini21
-
 LinkedIn: https://www.linkedin.com/in/ishini-shavindhya
 
 ---
 
-# 📄 License
+# License
 
-This project was developed solely for the EN2H Backend Engineering Internship Technical Assessment.
+This project was developed for the EN2H Backend Engineering Internship Technical Assessment.
