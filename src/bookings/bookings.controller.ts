@@ -12,6 +12,8 @@ import { BookingsService } from './bookings.service';
 import { CreateBookingDto } from './dto/create-booking.dto';
 import { UpdateBookingStatusDto } from './dto/update-booking-status.dto';
 import { BookingStatus } from './enums/booking-status.enum';
+import { ApiTags } from '@nestjs/swagger';
+@ApiTags('Bookings')
 
 @Controller('bookings')
 export class BookingsController {

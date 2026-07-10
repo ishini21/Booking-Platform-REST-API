@@ -13,12 +13,19 @@ async function bootstrap() {
     }),
   );
 
-  const config = new DocumentBuilder()
-    .setTitle('Booking Platform API')
-    .setDescription('Backend Engineering Internship Assignment')
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
+ const config = new DocumentBuilder()
+  .setTitle('Booking Platform API')
+  .setDescription('Backend Engineering Internship Assignment')
+  .setVersion('1.0')
+  .addBearerAuth(
+    {
+      type: 'http',
+      scheme: 'bearer',
+      bearerFormat: 'JWT',
+    },
+    'JWT-auth',
+  )
+  .build();
 
   const document = SwaggerModule.createDocument(app, config);
 

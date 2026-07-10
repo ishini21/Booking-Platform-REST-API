@@ -12,15 +12,16 @@ import {
 import { ServicesService } from './services.service';
 import { CreateServiceDto } from './dto/create-service.dto';
 import { UpdateServiceDto } from './dto/update-service.dto';
-
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @Controller('services')
 export class ServicesController {
   constructor(private readonly servicesService: ServicesService) {}
 
-  @UseGuards(JwtAuthGuard)
-  @Post()
+ @ApiBearerAuth('JWT-auth')
+@UseGuards(JwtAuthGuard)
+@Post()
   create(@Body() dto: CreateServiceDto) {
     return this.servicesService.create(dto);
   }
