@@ -30,7 +30,7 @@ export class BookingsService {
       throw new NotFoundException('Service not found');
     }
 
-    // Business Rule 2: Booking date cannot be in the past
+    //Booking date cannot be in the past
     const bookingDate = new Date(dto.bookingDate);
     const today = new Date();
 
@@ -43,7 +43,7 @@ export class BookingsService {
       );
     }
 
-    // Bonus: Prevent duplicate booking
+    // Prevent duplicate booking
     const existingBooking =
       await this.bookingRepository.findOne({
         where: {
@@ -95,7 +95,7 @@ export class BookingsService {
   ) {
     const booking = await this.findOne(id);
 
-    // Business Rule 3
+    
     if (
       booking.status === BookingStatus.CANCELLED &&
       dto.status === BookingStatus.COMPLETED
