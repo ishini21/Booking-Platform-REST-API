@@ -1,98 +1,295 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 🚀 Booking Platform REST API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A RESTful Booking Platform API built using **NestJS**, **TypeScript**, and **PostgreSQL**.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+---
 
-## Description
+# 📌 Project Overview
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+This application allows customers to create bookings for available services while enabling authenticated users to manage services and booking statuses.
 
-## Project setup
+The project follows NestJS best practices using a modular architecture, JWT authentication, TypeORM, DTO validation, and Swagger documentation.
 
-```bash
-$ npm install
+---
+
+# ✨ Features
+
+## Authentication
+
+* User Registration
+* User Login
+* JWT Authentication
+* Password Hashing using bcrypt
+
+## Service Management
+
+Authenticated users can:
+
+* Create Service
+* Update Service
+* Delete Service
+* View All Services
+* View Service by ID
+
+## Booking Management
+
+Customers can:
+
+* Create Booking (No Authentication Required)
+
+Authenticated users can:
+
+* View All Bookings
+* View Booking by ID
+* Update Booking Status
+* Cancel Booking
+
+---
+
+# Business Rules
+
+* Booking must belong to an existing service.
+* Booking date cannot be in the past.
+* Cancelled bookings cannot be marked as completed.
+* Only authenticated users can manage services.
+* Customers can create bookings without authentication.
+* Duplicate bookings for the same service, date, and time are prevented.
+
+---
+
+# 🛠️ Tech Stack
+
+* NestJS
+* TypeScript
+* PostgreSQL
+* TypeORM
+* JWT Authentication
+* Passport
+* Bcrypt
+* Class Validator
+* Swagger
+* Docker
+
+---
+
+# 📁 Project Structure
+
+```text
+src/
+│
+├── auth/
+├── users/
+├── services/
+├── bookings/
+├── common/
+│   └── filters/
+├── config/
+├── database/
+│
+├── app.module.ts
+└── main.ts
 ```
 
-## Compile and run the project
+---
+
+# ⚙️ Installation
+
+Clone the repository
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+git clone <YOUR_GITHUB_REPOSITORY_URL>
 ```
 
-## Run tests
+Go to the project
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+cd booking-api
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Install dependencies
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm install
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+---
 
-## Resources
+# 🔐 Environment Variables
 
-Check out a few resources that may come in handy when working with NestJS:
+Create a `.env` file in the project root.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```env
+PORT=3000
 
-## Support
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=postgres
+DB_PASSWORD=postgres123
+DB_DATABASE=booking_platform
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+JWT_SECRET=mySuperSecretKey123
+JWT_EXPIRES_IN=1d
+```
 
-## Stay in touch
+---
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+# 🗄️ Database Setup
 
-## License
+Create a PostgreSQL database named:
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+```text
+booking_platform
+```
+
+Ensure PostgreSQL is running before starting the application.
+
+---
+
+# ▶️ Running the Application
+
+Development
+
+```bash
+npm run start:dev
+```
+
+Production
+
+```bash
+npm run build
+npm run start:prod
+```
+
+---
+
+# 🐳 Docker
+
+Build and run
+
+```bash
+docker compose up --build
+```
+
+---
+
+# 📖 API Documentation
+
+Swagger UI
+
+```
+http://localhost:3000/api
+```
+
+---
+
+# 🔑 Authentication
+
+Login using
+
+```
+POST /auth/login
+```
+
+Copy the returned JWT token.
+
+In Swagger:
+
+Click **Authorize**
+
+Enter:
+
+```
+Bearer YOUR_JWT_TOKEN
+```
+
+You can now access protected endpoints.
+
+---
+
+# 📌 API Endpoints
+
+## Authentication
+
+| Method | Endpoint       |
+| ------ | -------------- |
+| POST   | /auth/register |
+| POST   | /auth/login    |
+
+---
+
+## Services
+
+| Method | Endpoint      |
+| ------ | ------------- |
+| POST   | /services     |
+| GET    | /services     |
+| GET    | /services/:id |
+| PUT    | /services/:id |
+| DELETE | /services/:id |
+
+---
+
+## Bookings
+
+| Method | Endpoint             |
+| ------ | -------------------- |
+| POST   | /bookings            |
+| GET    | /bookings            |
+| GET    | /bookings/:id        |
+| PATCH  | /bookings/:id/status |
+| PATCH  | /bookings/:id/cancel |
+| GET    | /bookings/search     |
+| GET    | /bookings/status     |
+
+---
+
+# 📸 Sample API Workflow
+
+1. Register a new user.
+2. Login to obtain a JWT token.
+3. Create a service.
+4. Create a booking.
+5. Update booking status.
+6. Cancel booking if required.
+
+---
+
+# 📦 Bonus Features Implemented
+
+* Swagger Documentation
+* Docker Support
+* DTO Validation
+* JWT Authentication
+* Search Bookings
+* Filter Bookings by Status
+* Prevent Duplicate Bookings
+* Global Exception Handling
+
+---
+
+# 🚀 Future Improvements
+
+* Refresh Token Authentication
+* Pagination
+* Email Notifications
+* Unit Testing
+* Role-Based Authorization
+* Booking Availability Calendar
+
+---
+
+# 👩‍💻 Author
+
+**Ishini Shavindhya**
+
+BSc (Hons) Information Technology (Software Engineering)
+
+GitHub: https://github.com/ishini21
+
+LinkedIn: https://www.linkedin.com/in/ishini-shavindhya
+
+---
+
+# 📄 License
+
+This project was developed solely for the EN2H Backend Engineering Internship Technical Assessment.
