@@ -29,7 +29,7 @@ import { BookingsModule } from './bookings/bookings.module';
 
         autoLoadEntities: true,
 
-        synchronize: config.get('NODE_ENV') !== 'production',
+        synchronize: true,
       }),
     }),
 
