@@ -256,6 +256,18 @@ src/
 
 ---
 
+# Live Demo
+
+Live API
+
+https://booking-platform-api-7how.onrender.com/
+
+Swagger Documentation
+
+https://booking-platform-api-7how.onrender.com/api
+
+---
+
 # Author
 
 **Ishini Shavindhya**
